@@ -28,6 +28,11 @@ def main() -> int:
         handle.write(ENTRY)
     os.chmod(path, 0o644)
 
+    # Read it back and confirm the bytes on disk are exactly the sentence.
+    with open(path, "r", encoding="utf-8") as handle:
+        written = handle.read()
+    assert written == ENTRY, "entry.txt does not match the sentence exactly"
+
     print(f"wrote {path} ({len(ENTRY)} chars)")
     return 0
 
